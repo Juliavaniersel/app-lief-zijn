@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Lief Zijn 🌸</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header>
+            <h1>App Lief Zijn ✨</h1>
+            <p class="subtitle">Maak je zinnen vriendelijker met één klik.</p>
+        </header>
+
+        <section class="card settings-section" id="settings-section">
+            <div class="settings-header">
+                <h2>API Instellingen</h2>
+                <button id="toggle-settings-btn" class="icon-btn" title="Instellingen">⚙️</button>
+            </div>
+            <div id="api-key-container" class="api-key-container hidden">
+                <p class="help-text">Om deze app te laten werken, heb je een gratis Gemini API sleutel nodig.</p>
+                <div class="input-group">
+                    <input type="password" id="api-key-input" placeholder="Plak hier je Gemini API key">
+                    <button id="save-key-btn" class="secondary-btn">Opslaan</button>
+                </div>
+                <div id="key-status" class="status-message"></div>
+                <p class="small-text">Je sleutel wordt veilig in je browser opgeslagen en alleen gebruikt om teksten te herschrijven.</p>
+            </div>
+        </section>
+
+        <section class="card input-section">
+            <label for="input-text">Jouw tekst:</label>
+            <textarea id="input-text" placeholder="Typ hier de zin die je vriendelijker wilt maken... (bijv. 'Ik wil dat je dit nu meteen doet.')" rows="4"></textarea>
+            
+            <button id="convert-btn" class="primary-btn relative-btn">
+                <span class="btn-text">Maak Aardiger 🌸</span>
+                <div class="spinner hidden" id="loading-spinner"></div>
+            </button>
+        </section>
+
+        <section class="card output-section hidden" id="output-section">
+            <div class="output-header">
+                <label>Vriendelijkere versie:</label>
+                <button id="copy-btn" class="icon-btn" title="Kopieer naar klembord">📋</button>
+            </div>
+            <div id="output-text" class="output-box"></div>
+            <div id="feedback-message" class="feedback-message"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
